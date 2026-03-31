@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Message Generator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+}
+
+/* LEFT PANEL */
+.left {
+  width: 50%;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTONS */
+.types, .tones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+}
+
+.btn.active {
+  background: #25d366;
+  color: white;
+}
+
+.generate {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #25d366;
+  color: white;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* RIGHT PANEL */
+.right {
+  width: 50%;
+}
+
+.phone {
+  background: #0b141a;
+  border-radius: 20px;
+  padding: 10px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #075e54;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.chat {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: gray;
+}
+
+.output {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.copy { background: #ddd; }
+.whatsapp { background: #25d366; color: white; }
+
+</style>
+</head>
+
+<body>
+
+<h2>WhatsApp Message Generator</h2>
+
+<div class="container">
+
+  <!-- LEFT SIDE -->
+  <div class="left">
+
+    <div class="card">
+      <h4>Recipient Details</h4>
+      <input id="name" placeholder="Name">
+      <input id="phone" placeholder="Phone (optional)">
+    </div>
+
+    <div class="card">
+      <h4>Message Type</h4>
+      <div class="types">
+  <button class="btn active">Greeting</button>
+  <button class="btn">Business</button>
+  <button class="btn">Birthday</button>
+  <button class="btn">Love</button>
+  <button class="btn">Apology</button>
+  <button class="btn">Invitation</button>
+  <button class="btn">Thank You</button>
+  <button class="btn">Congratulations</button>
+  <button class="btn">Motivation</button>
+  <button class="btn">Good Morning</button>
+  <button class="btn">Good Night</button>
+</div>
+    </div>
+
+    <div class="card">
+      <h4>Tone</h4>
+      <div class="tones">
+  <button class="btn active">Friendly</button>
+  <button class="btn">Formal</button>
+  <button class="btn">Romantic</button>
+  <button class="btn">Funny</button>
+  <button class="btn">Professional</button>
+  <button class="btn">Casual</button>
+  <button class="btn">Emotional</button>
+  <button class="btn">Sarcastic</button>
+</div>
+      <textarea id="extra" placeholder="Extra details..."></textarea>
+    </div>
+
+    <button class="generate" onclick="generateMsg()">Generate Message</button>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right">
+
+    <div class="phone">
+      <div class="header" id="previewName">Recipient</div>
+      <div class="chat" id="preview">Generate a message...</div>
+    </div>
+
+    <div class="output">
+      <textarea id="result" rows="3"></textarea>
+
+      <div class="actions">
+        <button class="copy" onclick="copyText()">Copy</button>
+        <button class="whatsapp" onclick="openWhatsApp()">Open WhatsApp</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// select buttons
+document.querySelectorAll(".btn").forEach(btn => {
+  btn.onclick = () => {
+    let group = btn.parentElement;
+    group.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  };
+});
+
+// generate message
+function generateMsg() {
+  let name = document.getElementById("name").value || "Friend";
+  let type = document.querySelector(".types .active").innerText;
+  let tone = document.querySelector(".tones .active").innerText;
+  let extra = document.getElementById("extra").value;
+
+  let msg = "";
+
+  // MESSAGE TYPES
+  switch(type) {
+    case "Greeting":
+      msg = `Hey ${name}! Hope you're doing great 😊`;
+      break;
+
+    case "Birthday":
+      msg = `Happy Birthday ${name}! 🎉 Wishing you lots of happiness and success!`;
+      break;
+
+    case "Love":
+      msg = `${name}, you truly mean everything to me ❤️`;
+      break;
+
+    case "Apology":
+      msg = `I'm really sorry ${name} 🙏 I hope you can forgive me.`;
+      break;
+
+    case "Business":
+      msg = `Hello ${name}, I hope you're doing well. I wanted to connect regarding work.`;
+      break;
+
+    case "Invitation":
+      msg = `Hey ${name}, you're invited! 🎉 Hope you can join us!`;
+      break;
+
+    case "Thank You":
+      msg = `Thank you so much ${name}! I really appreciate it 🙏`;
+      break;
+
+    case "Congratulations":
+      msg = `Congratulations ${name}! 🎊 So proud of your achievement!`;
+      break;
+
+    case "Motivation":
+      msg = `${name}, keep going! You're stronger than you think 💪`;
+      break;
+
+    case "Good Morning":
+      msg = `Good morning ${name}! ☀️ Have a wonderful day ahead!`;
+      break;
+
+    case "Good Night":
+      msg = `Good night ${name}! 🌙 Sweet dreams!`;
+      break;
+
+    default:
+      msg = `Hello ${name}!`;
+  }
+
+  // TONE MODIFICATIONS
+  switch(tone) {
+    case "Formal":
+      msg = `Dear ${name}, ${msg}`;
+      break;
+
+    case "Funny":
+      msg += " 😂😂";
+      break;
+
+    case "Romantic":
+      msg += " ❤️🥰";
+      break;
+
+    case "Professional":
+      msg = `Hi ${name}, ${msg}`;
+      break;
+
+    case "Casual":
+      msg = `Yo ${name}! ${msg}`;
+      break;
+
+    case "Emotional":
+      msg += " 💖 It really means a lot.";
+      break;
+
+    case "Sarcastic":
+      msg += " 🙃 (as usual)";
+      break;
+  }
+
+  if (extra) msg += " " + extra;
+
+  document.getElementById("result").value = msg;
+  document.getElementById("preview").innerText = msg;
+  document.getElementById("previewName").innerText = name;
+}
+
+// copy
+function copyText() {
+  let text = document.getElementById("result");
+  text.select();
+  document.execCommand("copy");
+  alert("Copied!");
+}
+
+// open WhatsApp
+function openWhatsApp() {
+  let phone = document.getElementById("phone").value;
+  let text = encodeURIComponent(document.getElementById("result").value);
+
+  let url = phone
+    ? `https://wa.me/${phone}?text=${text}`
+    : `https://wa.me/?text=${text}`;
+
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
